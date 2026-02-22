@@ -1,0 +1,25 @@
+ ##BU DOSYA HAZIR AGRESIF PARAMETRELI ZAPRET KURULUMUNA ORNEKTIR KENDI PARAMETRENI ISTIYORSAN GITHUBDAN BLOCKCHECK.EXE OLAN DOSAYAYI BULUP DENEMELISIN)
+
+Opsiyonel lakin faydalı öneri:
+ önce dns sızıntısını engellemek ve trafiği tek ağdan yönetip zapretin düzgün işlemesi için dns ayarını bulduğun bir sağlayıcıyla hallet (önerim NextDNS'in windows için olan programını kullanman istemiyorsan kendin ayarladığın dns adresini örn:"1.1.1.1, 8.8.8.8 gibi bilindik sağlayıcılarıda kullanabilirsin, seçim senin)
+ 
+nssm.exe ile kurulumu sistem geneli yapmak için:
+ powershelli admin olarak başlat, cd komutu ile klasörün konumuna gel 'cd C:/zapret' varsayılan dosya adı bu C diski altına taşı daha kolay erişilir olur
+
+sonrasında hazır paketteki sistemi kurmak için:
+ ./nssm.exe install ZapretService (istediğin ismi ingilizce harflerle belirle 'ZapretService' yerine böylede kalabilir)
+ gelen gui ekranında pathi dosya içindeki winws.exe olarak belirle sonrasında argument kısmına bu agresif aşım parametresini ekle --wf-tcp=80,443 --wf-udp=443 --dpi-desync=fake,multidisorder --dpi-desync-split-pos=midsld --dpi-desync-split-seqovl=midsld-1 --dpi-desync-fooling=md5sig,badsum --dpi-desync-repeats=6 --dpi-desync-autottl=2
+ process önceliği "high" olarak ayarla
+
+save diyerek kaydet ve Powershell'e geri dön
+ bundan sonra servisi çalıştırmak var:
+  ./nssm.exe start ZapretService
+ sonra aynı powershell ekranından roblox adresinden http testi yap emin olmak için:
+  curl.exe -I https://www.roblox.com (bundan sonra http200 görünce çekim başarılı demektir pencereleri kapatabilrisn zapret sistem başlayınca otomatik çalışacaktır.
+
+not:(nssm bir sistem sağlayıcısıdır ayarları yaptıktan sonra klasörde ekstradan dosya görmezsin winws.exe arka planda sistem geneli çalışır yükü azdır görmek için:
+        win tuşu ve r ye basılı tutup 'çalıştır' ı aç ve services.msc gir, burada sisteminde çalışan servisleri görebilirsin kurduğun ZapretService veya nasıl etiketlediysen burada gözükecektir)
+
+ komut önerileri:
+  nssm kullanarak sistemi durdurmak için== ./nssm.exe stop ZapretService
+  aynı şekilde editlemek için stop yerine edit ve restart gibi komutlar kullanılabilir
